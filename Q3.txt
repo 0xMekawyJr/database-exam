@@ -1,0 +1,7 @@
+1-❌ False. A One-to-Many relationship does not need an intermediate table. A foreign key in the "many" side table is enough. An intermediate (junction) table is required for a Many-to-Many relationship.
+
+2-✔ True.
+
+3-❌ False. With ON DELETE CASCADE, deleting a row in the parent table automatically deletes the related rows in the child table. So the related table is affected.
+
+4-❌ False. COUNT(*) is used to count the number of rows. The SUM() function is used to calculate the sum of a numeric column.

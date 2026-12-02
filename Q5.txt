@@ -1,0 +1,21 @@
+SELECT SUM(amount) AS total_purchase_amount
+FROM payments;
+
+SELECT city, COUNT(*) AS number_of_customers
+FROM customers
+GROUP BY city
+ORDER BY number_of_customers DESC;
+
+SELECT MAX(amount) AS highest_payment
+FROM payments;
+
+SELECT paymentDate
+FROM payments
+WHERE YEAR(paymentDate) = 2005;
+
+SELECT *
+FROM employees
+WHERE firstName LIKE 'A%';
+
+SELECT COUNT(DISTINCT jobTitle) AS number_of_job_titles
+FROM employees;

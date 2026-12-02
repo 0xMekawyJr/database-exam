@@ -1,0 +1,52 @@
+CREATE TABLE employees (
+    employee_id INT PRIMARY KEY AUTO_INCREMENT,
+    name        VARCHAR(100)   NOT NULL,
+    email       VARCHAR(100)   NOT NULL UNIQUE,
+    salary      DECIMAL(10, 2) NOT NULL,
+    hire_date   DATE           NOT NULL
+);
+
+
+----------------------------------------------------------------------------------------------------------------------------
+
+<?php
+$host    = 'localhost';
+$db      = 'your_database';
+$user    = 'your_username';
+$pass    = 'your_password';
+$charset = 'utf8mb4';
+
+$dsn = "mysql:host=$host;dbname=$db;charset=$charset";
+
+$options = [
+    PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+    PDO::ATTR_EMULATE_PREPARES   => false,
+];
+
+try {
+    $pdo = new PDO($dsn, $user, $pass, $options);
+
+    $sql = "INSERT INTO employees (name, email, salary, hire_date)
+            VALUES (:name, :email, :salary, :hire_date)";
+    $stmt = $pdo->prepare($sql);
+
+    $employees = [
+        ['name' => 'Ahmed Hassan', 'email' => 'ahmed.hassan@example.com', 'salary' => 5500.00, 'hire_date' => '2023-01-15'],
+        ['name' => 'Sara Ali',     'email' => 'sara.ali@example.com',     'salary' => 6200.50, 'hire_date' => '2022-06-01'],
+        ['name' => 'Omar Khaled',  'email' => 'omar.khaled@example.com',  'salary' => 4800.75, 'hire_date' => '2024-03-20'],
+    ];
+
+    foreach ($employees as $emp) {
+        $stmt->execute($emp);
+    }
+
+    echo "Inserted " . count($employees) . " employees successfully.";
+
+} catch (PDOException $e) {
+    if ($e->getCode() == 23000) {
+        echo "Error: duplicate email or a required field is missing.";
+    } else {
+        echo "Database error: " . $e->getMessage();
+    }
+}

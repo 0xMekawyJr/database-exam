@@ -1,0 +1,5 @@
+SELECT
+    c.customer_name,
+    o.order_id
+FROM Customer c
+LEFT JOIN Orders o ON o.customer_id = c.customer_id;

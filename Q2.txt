@@ -1,0 +1,11 @@
+INSERT INTO Students (id, name, email, class_id)
+VALUES (1, 'Ali Ahmed', 'ali@gmail.com', 2);
+
+UPDATE Students
+SET name = 'Mohamed Adel'
+WHERE id = 3;
+
+DELETE FROM Students
+WHERE id = 5;
+
+SELECT * FROM Students;
